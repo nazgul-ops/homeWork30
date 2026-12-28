@@ -3,10 +3,7 @@ package kg.attractor.java.homework.domain;
 import java.util.List;
 import java.util.Objects;
 
-import kg.attractor.java.homework.util.NotImplementedException;
-
 public class Order {
-    // Этот блок кода менять нельзя! НАЧАЛО!
     private final Customer customer;
     private final List<Item> items;
     private final boolean homeDelivery;
@@ -47,13 +44,12 @@ public class Order {
     public double getTotal() {
         return total;
     }
-    // Этот блок кода менять нельзя! КОНЕЦ!
-
-    //----------------------------------------------------------------------
-    //------   Реализация ваших методов должна быть ниже этой линии   ------
-    //----------------------------------------------------------------------
 
     public void calculateTotal() {
-        throw new NotImplementedException("Вам надо реализовать этот метод!");
+        double sum = 0.0;
+        for (Item item : items) {
+            sum += item.getPrice() * item.getAmount();
+        }
+        this.total = Math.round(sum * 100.0) / 100.0;
     }
 }
